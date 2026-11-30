@@ -8,11 +8,13 @@ import MoviePage from "./Page/MoviePage";
 import TVSeriesPage from "./Page/TVSeriesPage";
 import SingleMoviePage from "./Page/SingleMoviePage.tsx";
 import SingleTVPage from "./Page/SingleTVPage.tsx";
+import DisclaimerModal from "./Component/DisclaimerModal";
 
 function App() {
   return (
     <>
       <div className="bg-dark">
+        <DisclaimerModal />
         <Routes>
           <Route path="/" element={<LayOut />}>
             <Route index element={<TVSeriesPage />} />
