@@ -235,7 +235,9 @@ const SeasonsAndEpisodes: React.FC<SeasonsAndEpisodesProps> = ({
     <div
       className="
         flex
-        h-[75vh]
+        flex-col-reverse
+        md:flex-row
+        md:h-[75vh]
         w-full
         mt-8
         bg-zinc-900
@@ -249,10 +251,14 @@ const SeasonsAndEpisodes: React.FC<SeasonsAndEpisodesProps> = ({
         className="
           flex
           flex-col
-          border-r
+          border-t
+          md:border-t-0
+          md:border-r
           border-zinc-700
           w-full
-          sm:w-[25%]
+          md:w-[25%]
+          max-h-[50vh]
+          md:max-h-none
           overflow-y-auto
         "
       >
@@ -316,7 +322,7 @@ const SeasonsAndEpisodes: React.FC<SeasonsAndEpisodesProps> = ({
 
       {/* VIDEO PLAYER */}
       {selectedEpisode && (
-        <div className="flex-1 p-4">
+        <div className="w-full md:flex-1 p-2 sm:p-4">
           <div
             className="
               relative
