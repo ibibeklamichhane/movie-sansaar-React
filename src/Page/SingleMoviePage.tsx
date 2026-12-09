@@ -88,63 +88,28 @@ const SingleMoviePage: React.FC<Props> = () => {
   }, [id, page]);
 
   return (
-    <div className="flex flex-col items-start px-[5vw] text-white mt-4">
+    <div className="flex flex-col items-start px-4 sm:px-[5vw] text-white mt-4 overflow-x-hidden">
       {/* MAIN SECTION */}
-      <div
-        className="
-          flex
-          gap-10
-          pb-10
-          items-start
-          w-full
-        "
-      >
+      <div className="flex flex-col md:flex-row gap-6 md:gap-10 pb-10 items-center md:items-start w-full">
         {/* POSTER */}
         <img
           src={`https://image.tmdb.org/t/p/original${movieData?.poster_path}`}
           alt={movieData?.original_title}
-          className="
-            w-[25%]
-            h-[400px]
-            object-cover
-            rounded-md
-          "
+          className="w-2/3 max-w-[280px] md:w-1/4 md:max-w-none aspect-[2/3] md:aspect-auto md:h-[400px] object-cover rounded-md shrink-0"
         />
 
         {/* DETAILS */}
-        <div
-          className="
-            w-[75%]
-            flex
-            flex-col
-            items-start
-          "
-        >
-          <h1
-            className="
-              text-2xl
-              font-semibold
-              text-gray-100
-              my-2
-              font-nunito
-            "
-          >
+        <div className="w-full md:w-3/4 flex flex-col items-start min-w-0">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-100 my-2 font-nunito">
             {movieData?.original_title}
           </h1>
 
-          <p
-            className="
-              text-sm
-              text-gray-300
-              my-2
-              leading-relaxed
-            "
-          >
+          <p className="text-sm text-gray-300 my-2 leading-relaxed">
             {movieData?.overview}
           </p>
 
           {/* INFO TABLE */}
-          <div className="mt-4 space-y-3 text-sm">
+          <div className="mt-4 space-y-3 text-sm w-full">
             <InfoRow label="Type" value="Movie" />
 
             <InfoRow
@@ -161,38 +126,20 @@ const SingleMoviePage: React.FC<Props> = () => {
 
             <InfoRow label="Release" value={movieData?.release_date} />
 
-            <InfoRow
-              label="Production Company"
-              value={movieData?.production_companies
-                ?.map((c) => c.name)
-                .join(", ")}
-            />
-
-            <InfoRow label="Tag" value={movieData?.tagline} />
-
             {/* CAST */}
-            <div className="flex">
-              <p
-                className="
-                  w-[180px]
-                  text-gray-400
-                  font-medium
-                "
-              >
+            <div className="flex flex-col sm:flex-row gap-1 sm:gap-0">
+              <p className="sm:w-[180px] shrink-0 text-gray-400 font-medium">
                 Cast :
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 min-w-0">
                 {movieCast?.cast?.slice(0, 6).map((curr) => (
                   <a
                     key={curr.id}
                     href={`https://www.google.com/search?q=${curr.name}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="
-                        text-blue-400
-                        hover:underline
-                      "
+                    className="text-blue-400 hover:underline"
                   >
                     {curr.name} - {curr.character}
                   </a>
@@ -205,43 +152,27 @@ const SingleMoviePage: React.FC<Props> = () => {
 
       {/* TRAILER */}
       {videoUrl && (
-        <div
-          className="
-            w-[70vw]
-            h-[400px]
-            mx-auto
-          "
-        >
+        <div className="w-full md:w-[70vw] mx-auto">
           <Button className="mb-4">Watch Trailer</Button>
 
-          <ReactPlayer
-            url={videoUrl}
-            width="100%"
-            height="100%"
-            controls
-            playing={false}
-          />
+          <div className="w-full aspect-video">
+            <ReactPlayer
+              url={videoUrl}
+              width="100%"
+              height="100%"
+              controls
+              playing={false}
+            />
+          </div>
         </div>
       )}
 
       {/* MOVIE PLAYER */}
-      <div
-        className="
-          w-[70vw]
-          h-[400px]
-          mx-auto
-          mt-16
-        "
-      >
+      <div className="w-full md:w-[70vw] mx-auto mt-10 md:mt-16">
         <Button className="mb-4">Watch Movie</Button>
 
         <iframe
-          className="
-            w-full
-            h-full
-            border-0
-            rounded-md
-          "
+          className="w-full aspect-video border-0 rounded-md"
           src={`https://multiembed.mov/?video_id=${id}&tmdb=1`}
           allowFullScreen
         />
@@ -269,18 +200,12 @@ const InfoRow = ({
   value?: string | null | undefined;
 }) => {
   return (
-    <div className="flex">
-      <p
-        className="
-          w-[180px]
-          text-gray-400
-          font-medium
-        "
-      >
+    <div className="flex flex-col sm:flex-row gap-1 sm:gap-0">
+      <p className="sm:w-[180px] shrink-0 text-gray-400 font-medium">
         {label} :
       </p>
 
-      <p className="text-gray-300">{value || "-"}</p>
+      <p className="text-gray-300 break-words min-w-0">{value || "-"}</p>
     </div>
   );
 };

@@ -71,18 +71,19 @@ const SingleTVPage: React.FC<Props> = () => {
   }, [seriesData, page]);
 
   return (
-    <div className="px-[5vw] text-white">
+    <div className="px-4 sm:px-[5vw] text-white mt-4 overflow-x-hidden">
       {/* TOP SECTION */}
-      <div className="flex gap-10 pb-10 items-start">
+      <div className="flex flex-col md:flex-row gap-6 md:gap-10 pb-10 items-center md:items-start">
         {/* POSTER */}
         <img
           src={"https://image.tmdb.org/t/p/original" + seriesData?.poster_path}
-          className="w-[25%] h-[400px] object-cover rounded-md"
+          alt={seriesData?.name}
+          className="w-2/3 max-w-[280px] md:w-1/4 md:max-w-none aspect-[2/3] md:aspect-auto md:h-[400px] object-cover rounded-md shrink-0"
         />
 
         {/* DETAILS */}
-        <div className="w-[75%] flex flex-col gap-3">
-          <h1 className="text-2xl font-semibold font-nunito text-gray-200">
+        <div className="w-full md:w-3/4 flex flex-col gap-3 min-w-0">
+          <h1 className="text-xl sm:text-2xl font-semibold font-nunito text-gray-200">
             {seriesData?.name}
           </h1>
 
@@ -109,13 +110,6 @@ const SingleTVPage: React.FC<Props> = () => {
             <InfoRow label="Release" value={seriesData?.first_air_date} />
 
             <InfoRow
-              label="Production"
-              value={seriesData?.production_companies
-                ?.map((c) => c.name)
-                .join(", ")}
-            />
-
-            <InfoRow
               label="Season"
               value={seriesData?.seasons
                 ?.map((s) => `${seriesData.name} ${s.name}`)
@@ -123,15 +117,16 @@ const SingleTVPage: React.FC<Props> = () => {
             />
 
             {/* CAST */}
-            <div className="flex">
-              <p className="w-[180px] font-medium">Cast:</p>
+            <div className="flex flex-col sm:flex-row gap-1 sm:gap-0">
+              <p className="sm:w-[180px] shrink-0 font-medium">Cast:</p>
 
-              <p className="flex flex-wrap gap-2">
+              <p className="flex flex-wrap gap-x-3 gap-y-1 min-w-0">
                 {movieCast?.cast?.slice(0, 6).map((c) => (
                   <a
                     key={c.id}
                     href={`https://www.google.com/search?q=${c.name}`}
                     target="_blank"
+                    rel="noreferrer"
                     className="text-blue-400 hover:underline"
                   >
                     {c.name}
@@ -165,8 +160,8 @@ export default SingleTVPage;
 
 /* Helper component */
 const InfoRow = ({ label, value }: { label: string; value?: string }) => (
-  <div className="flex">
-    <p className="w-[180px] font-medium">{label}:</p>
-    <p>{value || "-"}</p>
+  <div className="flex flex-col sm:flex-row gap-1 sm:gap-0">
+    <p className="sm:w-[180px] shrink-0 font-medium">{label}:</p>
+    <p className="break-words min-w-0">{value || "-"}</p>
   </div>
 );
